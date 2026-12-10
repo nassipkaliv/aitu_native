@@ -12,17 +12,36 @@ struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [Item]
 
+    private let fullName = "Yernur Nassipkali"
+    private let group = "SE-2517"
+    private let welcomeMessage = "Hello, SwiftUI + Xcode"
+
     var body: some View {
         NavigationViewWrapper {
             List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(fullName)
+                            .font(.title)
+                            .bold()
+                        Text("Group: \(group)")
+                            .font(.headline)
+                            .foregroundStyle(.secondary)
+                        Text(welcomeMessage)
+                    } 
+                    .padding(.vertical, 8)
                 }
-                .onDelete(perform: deleteItems)
+
+                Section("Items") {
+                    ForEach(items) { item in
+                        NavigationLink {
+                            Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
+                        } label: {
+                            Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+                        }
+                    }
+                    .onDelete(perform: deleteItems)
+                }
             }
 #if os(macOS)
             .navigationSplitViewColumnWidth(min: 180, ideal: 200)
@@ -38,6 +57,9 @@ struct ContentView: View {
                         Label("Add Item", systemImage: "plus")
                     }
                 }
+            }
+            .onAppear {
+                print("ContentView appeared for \(fullName)")
             }
         }
     }
