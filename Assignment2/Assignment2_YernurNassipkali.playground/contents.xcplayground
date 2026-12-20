@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<playground version='6.0' target-platform='ios' swift-version='6' executeOnSourceChanges='false'>
+    <pages>
+        <page name='Part 0 - Getting Started'/>
+        <page name='Part 1 - Comments'/>
+        <page name='Part 2 - Variables and Constants'/>
+        <page name='Part 3 - Data Types'/>
+        <page name='Part 3 - Type Safety Check'/>
+        <page name='Part 4 - Operators'/>
+        <page name='Part 5 - If-Else'/>
+        <page name='Part 5 - Switch'/>
+        <page name='Part 6 - For-In and While'/>
+        <page name='Part 6 - Repeat-While, Break, Continue'/>
+    </pages>
+</playground>
